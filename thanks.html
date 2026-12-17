@@ -91,11 +91,31 @@
   b.addEventListener('click', function () {
     setOpen(!m.classList.contains('is-open'));
   });
+  var closing;
   function setOpen(open) {
-    m.classList.toggle('is-open', open);
-    document.documentElement.classList.toggle('menu-open', open);
+    clearTimeout(closing);
+    m.classList.remove('is-closing');
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) {
+      /* the header lifts out of the page while the menu is open; hold its
+         space so the page underneath doesn't jump up */
+      document.body.style.paddingTop = m.offsetHeight + 'px';
+      m.classList.add('is-open');
+      document.documentElement.classList.add('menu-open');
+      return;
+    }
+    if (!m.classList.contains('is-open')) return;
+    function done() {
+      m.classList.remove('is-open', 'is-closing');
+      document.documentElement.classList.remove('menu-open');
+      document.body.style.paddingTop = '';
+    }
+    /* phone menu fades out before it closes */
+    if (window.matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches) {
+      m.classList.add('is-closing');
+      closing = setTimeout(done, 320);
+    } else done();
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && m.classList.contains('is-open')) setOpen(false);

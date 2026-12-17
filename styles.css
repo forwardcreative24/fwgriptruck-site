@@ -1103,16 +1103,16 @@ input[type=date] { cursor: pointer; }
 @keyframes intro-up   { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
 
-.intro .hero-art > img { animation: intro-photo 2.6s var(--intro-ease) both; }
-.intro .masthead-in    { animation: intro-fade .7s ease .15s both; }
-.intro .hero-art .eyebrow { animation: intro-up .7s var(--intro-ease) .35s both; }
-.intro .hero-art .h-xl .ln > span { animation: intro-line .9s var(--intro-ease) both; }
-.intro .hero-art .h-xl .ln:nth-child(1) > span { animation-delay: .5s; }
-.intro .hero-art .h-xl .ln:nth-child(2) > span { animation-delay: .68s; }
-.intro .hero-art .h-xl .ln:nth-child(3) > span { animation-delay: .86s; }
-.intro .hero-art .lede      { animation: intro-up .8s var(--intro-ease) 1.15s both; }
-.intro .hero-art .hero-foot { animation: intro-up .8s var(--intro-ease) 1.3s both; }
-.intro .intro-rates         { animation: intro-up .9s var(--intro-ease) 1.5s both; }
+.intro .hero-art > img { animation: intro-photo 1.7s var(--intro-ease) both; }
+.intro .masthead-in    { animation: intro-fade .5s ease .1s both; }
+.intro .hero-art .eyebrow { animation: intro-up .5s var(--intro-ease) .2s both; }
+.intro .hero-art .h-xl .ln > span { animation: intro-line .65s var(--intro-ease) both; }
+.intro .hero-art .h-xl .ln:nth-child(1) > span { animation-delay: .28s; }
+.intro .hero-art .h-xl .ln:nth-child(2) > span { animation-delay: .4s; }
+.intro .hero-art .h-xl .ln:nth-child(3) > span { animation-delay: .52s; }
+.intro .hero-art .lede      { animation: intro-up .6s var(--intro-ease) .7s both; }
+.intro .hero-art .hero-foot { animation: intro-up .6s var(--intro-ease) .8s both; }
+.intro .intro-rates         { animation: intro-up .6s var(--intro-ease) .9s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .intro .hero-art > img, .intro .masthead-in, .intro .hero-art .eyebrow,

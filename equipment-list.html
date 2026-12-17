@@ -212,6 +212,9 @@
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     if (open) {
+      /* the header lifts out of the page while the menu is open; hold its
+         space so the page underneath doesn't jump up */
+      document.body.style.paddingTop = m.offsetHeight + 'px';
       m.classList.add('is-open');
       document.documentElement.classList.add('menu-open');
       return;
@@ -220,6 +223,7 @@
     function done() {
       m.classList.remove('is-open', 'is-closing');
       document.documentElement.classList.remove('menu-open');
+      document.body.style.paddingTop = '';
     }
     /* phone menu fades out before it closes */
     if (window.matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches) {

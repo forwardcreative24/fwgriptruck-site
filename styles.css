@@ -673,9 +673,9 @@ a { color: inherit; }
   background: var(--ink);
   transition: transform 160ms ease, opacity 120ms ease;
 }
-.masthead.is-open .menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-.masthead.is-open .menu-btn span:nth-child(2) { opacity: 0; }
-.masthead.is-open .menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.masthead.is-open:not(.is-closing) .menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.masthead.is-open:not(.is-closing) .menu-btn span:nth-child(2) { opacity: 0; }
+.masthead.is-open:not(.is-closing) .menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* sticky booking bar — thumb reach, always available */
 .mobile-cta {
@@ -1083,4 +1083,60 @@ input[type=date] { cursor: pointer; }
   .hero-art { min-height: 0; }
   .hero-art .wrap { padding-block: clamp(2rem, 7vh, 5.5rem) clamp(2.5rem, 6vh, 3.5rem); }
   .hero-art .h-xl { font-size: clamp(3rem, min(10.5vw, 12.5vh), 7.5rem); }
+}
+
+/* ------------------------------------------------ home page entrance (intro)
+   Plays once when the home page loads, like a shot fading up:
+   photo fades up from black with a slow push-in, the headline lines
+   rise in one at a time, then the copy, button and rate box follow.
+   Only on pages whose <body> has class="intro". Timing knobs below. */
+.intro { --intro-ease: cubic-bezier(.2,.7,.2,1); }
+.intro .hero-art { background: #0F0E0C; }
+.intro .hero-art .h-xl .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.intro .hero-art .h-xl .ln > span { display: block; }
+
+@keyframes intro-photo {
+  from { opacity: 0; transform: scale(calc(var(--hero-zoom) * 1.1)); }
+  to   { opacity: 1; transform: scale(var(--hero-zoom)); }
+}
+@keyframes intro-line { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes intro-up   { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.intro .hero-art > img { animation: intro-photo 2.6s var(--intro-ease) both; }
+.intro .masthead-in    { animation: intro-fade .7s ease .15s both; }
+.intro .hero-art .eyebrow { animation: intro-up .7s var(--intro-ease) .35s both; }
+.intro .hero-art .h-xl .ln > span { animation: intro-line .9s var(--intro-ease) both; }
+.intro .hero-art .h-xl .ln:nth-child(1) > span { animation-delay: .5s; }
+.intro .hero-art .h-xl .ln:nth-child(2) > span { animation-delay: .68s; }
+.intro .hero-art .h-xl .ln:nth-child(3) > span { animation-delay: .86s; }
+.intro .hero-art .lede      { animation: intro-up .8s var(--intro-ease) 1.15s both; }
+.intro .hero-art .hero-foot { animation: intro-up .8s var(--intro-ease) 1.3s both; }
+.intro .intro-rates         { animation: intro-up .9s var(--intro-ease) 1.5s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .hero-art > img, .intro .masthead-in, .intro .hero-art .eyebrow,
+  .intro .hero-art .h-xl .ln > span, .intro .hero-art .lede,
+  .intro .hero-art .hero-foot, .intro .intro-rates { animation: none; }
+}
+
+/* ------------------------------------------------ phone menu: wipe on, fade off
+   Opening: the menu wipes down from the header like a curtain and the
+   links slide in one after another. Closing: the whole menu fades away
+   (the script keeps it on screen for the .3s fade via .is-closing). */
+@keyframes nav-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes nav-link-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (max-width: 760px) {
+  .masthead.is-open .nav { animation: nav-wipe .5s cubic-bezier(.65,0,.25,1) both; transition: opacity .3s ease; }
+  .masthead.is-open .nav a { animation: nav-link-in .45s cubic-bezier(.2,.7,.2,1) both; }
+  .masthead.is-open .nav a:nth-child(1) { animation-delay: .18s; }
+  .masthead.is-open .nav a:nth-child(2) { animation-delay: .23s; }
+  .masthead.is-open .nav a:nth-child(3) { animation-delay: .28s; }
+  .masthead.is-open .nav a:nth-child(4) { animation-delay: .33s; }
+  .masthead.is-open .nav a:nth-child(5) { animation-delay: .38s; }
+  .masthead.is-open .nav a:nth-child(6) { animation-delay: .43s; }
+  .masthead.is-closing .nav { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead.is-open .nav, .masthead.is-open .nav a { animation: none; }
 }

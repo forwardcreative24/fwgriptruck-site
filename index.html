@@ -33,7 +33,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What if I don’t have any insurance?", "acceptedAnswer": {"@type": "Answer", "text": "You have to have rented equipment and general liability insurance to book the truck. Details are on the insurance page ."}}, {"@type": "Question", "name": "Can I rent gear without booking the truck?", "acceptedAnswer": {"@type": "Answer", "text": "Sometimes. Gear-only rentals (no truck) have a $495/day minimum and need the same rental and liability insurance as the truck. If you just need a couple of stands and a sandbag, we’re not the right fit. If you need a real package, we can pull it off the truck for you. Email rent@fwgriptruck.com with what you need and your dates."}}]}</script>
 <script src="/analytics.js" defer></script>
 </head>
-<body>
+<body class="intro">
 <a class="skip" href="#main">Skip to content</a>
 <p class="review-note">Highlighted text is new wording added for clarity. Everything else is from the current site.</p>
 <header class="masthead">
@@ -54,7 +54,7 @@
     <img src="/img/2000/dehancer-1778160524362.JPG" alt="Grip and electric gear on the Fort Wayne Grip Truck" fetchpriority="high">
     <div class="wrap">
       <p class="eyebrow"><span class="add">Fort Wayne, Indiana &nbsp;/&nbsp; Grip &amp; electric</span></p>
-      <h1 class="h-xl">Grip truck.<br>Gaffer.<br>Gear.</h1>
+      <h1 class="h-xl"><span class="ln"><span>Grip truck.</span></span><span class="ln"><span>Gaffer.</span></span><span class="ln"><span>Gear.</span></span></h1>
       <p class="lede">Fort Wayne Grip Truck is your local production hookup for projects shooting in Northeast Indiana and beyond.</p>
       <div class="hero-foot">
         <a class="btn btn-lg" href="/book">Book the truck →</a>
@@ -63,7 +63,7 @@
     </div>
   </section>
 
-  <section class="wrap" aria-label="Key details" style="margin-top:calc(-1 * var(--s4)); position:relative; z-index:3">
+  <section class="wrap intro-rates" aria-label="Key details" style="margin-top:calc(-1 * var(--s4)); position:relative; z-index:3">
     <dl class="doorpanel">
       <div><dt><span class="add">Truck rate</span></dt><dd>$595/day <small><span class="add">includes the</span> <a href="/equipment-list">base truck kit</a></small></dd></div>
       <div><dt><span class="add">Mileage</span></dt><dd>$.73/mile <small><span class="add">The IRS mileage rate</span></small></dd></div>
@@ -281,11 +281,27 @@
   b.addEventListener('click', function () {
     setOpen(!m.classList.contains('is-open'));
   });
+  var closing;
   function setOpen(open) {
-    m.classList.toggle('is-open', open);
-    document.documentElement.classList.toggle('menu-open', open);
+    clearTimeout(closing);
+    m.classList.remove('is-closing');
     b.setAttribute('aria-expanded', open ? 'true' : 'false');
     b.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) {
+      m.classList.add('is-open');
+      document.documentElement.classList.add('menu-open');
+      return;
+    }
+    if (!m.classList.contains('is-open')) return;
+    function done() {
+      m.classList.remove('is-open', 'is-closing');
+      document.documentElement.classList.remove('menu-open');
+    }
+    /* phone menu fades out before it closes */
+    if (window.matchMedia('(max-width: 760px) and (prefers-reduced-motion: no-preference)').matches) {
+      m.classList.add('is-closing');
+      closing = setTimeout(done, 320);
+    } else done();
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && m.classList.contains('is-open')) setOpen(false);
